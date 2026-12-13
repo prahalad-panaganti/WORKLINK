@@ -34,6 +34,7 @@ public class SecurityConfig {
         .cors(Customizer.withDefaults())
         .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(a -> a
+            .requestMatchers("/api/health").permitAll()
             .requestMatchers("/api/auth/signup", "/api/auth/check-email", "/api/auth/login",
                 "/api/auth/verify-code", "/api/auth/google", "/api/auth/google-status").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/providers/me").authenticated()

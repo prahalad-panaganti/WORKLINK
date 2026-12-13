@@ -15,8 +15,18 @@ export class ApiService {
     }
   }
 
-  get<T = any>(path: string, headers?: Record<string, string>): Promise<T> {
-    return this.call(firstValueFrom(this.http.get<T>('/api' + path, { headers: new HttpHeaders(headers ?? {}) })));
+  /** Reads are retried a few times when the server is still waking up (no response / 502 / 503 / 504). */
+  async get<T = any>(path: string, headers?: Record<string, string>): Promise<T> {
+    const attempt = () => firstValueFrom(this.http.get<T>('/api' + path, { headers: new HttpHeaders(headers ?? {}) }));
+    for (let i = 0; ; i++) {
+      try {
+        return await attempt();
+      } catch (e: any) {
+        const waking = [0, 502, 503, 504].includes(e?.status);
+        if (!waking || i >= 5) return this.call(Promise.reject(e));
+        await new Promise((r) => setTimeout(r, 3000));
+      }
+    }
   }
   post<T = any>(path: string, body: unknown = {}, headers?: Record<string, string>): Promise<T> {
     return this.call(firstValueFrom(this.http.post<T>('/api' + path, body, { headers: new HttpHeaders(headers ?? {}) })));

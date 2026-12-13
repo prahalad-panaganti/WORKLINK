@@ -61,6 +61,20 @@ Note: the free plan has no permanent disk, so the default H2 database resets whe
 (60 demo providers are re-created automatically). For permanent data use a hosted MySQL and set
 `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` plus `SPRING_PROFILES_ACTIVE=mysql`.
 
+### Opening the app without Render's "waking up" page
+
+Render's free plan puts a service to sleep after ~15 min without visitors; the next browser visit then shows Render's loading page.
+This project avoids that in three layers:
+
+1. **Keep-alive** - `KeepAliveScheduler` calls the app's own `/api/health` every 10 minutes (Render provides `RENDER_EXTERNAL_URL`
+   automatically), so the service stays awake. Disable with `KEEP_ALIVE=false`.
+2. **Instant open** - `frontend/public/sw.js` stores the whole app on the phone. Once the app has been opened (or installed) once,
+   it starts straight from the phone and never waits on Render. A small "Connecting to server" banner shows only if the server is slow.
+3. **Wake-up ping + retries** - the app calls `/api/health` the moment it opens and retries data requests while the server starts.
+
+Best experience: open the live link once, then **Add to Home Screen / Install app**, and always launch it from that icon.
+(For a guaranteed always-on server, switch the Render service to a paid instance type.)
+
 ## Send login codes by email (Brevo)
 
 1. Create a free account at brevo.com, add and verify your sender email (Senders, Domains & Dedicated IPs → Senders).

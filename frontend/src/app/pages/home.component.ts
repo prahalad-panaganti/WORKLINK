@@ -24,10 +24,10 @@ import { SignupFormComponent } from '../shared/signup-form.component';
 
     <main class="landing-centered">
       <svg width="56" height="56" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="20" r="19" stroke="#E8A33D" stroke-width="2"/>
-        <path d="M13 20a7 7 0 0 1 7-7c1.8 0 3.4.7 4.6 1.9M27 20a7 7 0 0 1-7 7c-1.8 0-3.4-.7-4.6-1.9" stroke="#1F3A52" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="24.5" cy="14.5" r="2.4" fill="#E8A33D"/>
-        <circle cx="15.5" cy="25.5" r="2.4" fill="#E8A33D"/>
+        <circle cx="20" cy="20" r="19" stroke="#c3ccd5" stroke-width="2"/>
+        <path d="M13 20a7 7 0 0 1 7-7c1.8 0 3.4.7 4.6 1.9M27 20a7 7 0 0 1-7 7c-1.8 0-3.4-.7-4.6-1.9" stroke="#f4f7fa" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="24.5" cy="14.5" r="2.4" fill="#98a3af"/>
+        <circle cx="15.5" cy="25.5" r="2.4" fill="#98a3af"/>
       </svg>
       <h1 class="landing-name">Work<span>Link</span></h1>
       <p class="landing-description">
