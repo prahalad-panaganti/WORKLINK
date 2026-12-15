@@ -3,7 +3,7 @@
 // 2. Opens the app INSTANTLY from the phone's own storage, so you never wait on (or see) Render's
 //    "service waking up" page. The page is refreshed from the server quietly in the background.
 // Live data (/api, /uploads) is NEVER cached.
-const CACHE = 'worklink-v2';
+const CACHE = 'worklink-v3';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 const HASHED = /-[A-Z0-9]{8}\.(js|css)$/;   // Angular build files: the name changes whenever the content changes
 

@@ -3,11 +3,12 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { LoginFormComponent } from '../shared/login-form.component';
 import { SignupFormComponent } from '../shared/signup-form.component';
+import { DeveloperStoryComponent } from '../shared/developer-story.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, LoginFormComponent, SignupFormComponent],
+  imports: [RouterLink, LoginFormComponent, SignupFormComponent, DeveloperStoryComponent],
   template: `
     <header class="simple-header">
       <div class="simple-header-inner">
@@ -36,6 +37,9 @@ import { SignupFormComponent } from '../shared/signup-form.component';
     <footer class="minimal-footer">
       <p>Need help? <a href="mailto:support@worklink.dev">Contact support</a></p>
     </footer>
+
+    <!-- Developer bar + full-screen story (shown below the footer) -->
+    <app-developer-story />
 
     <div class="modal-overlay" [class.open]="modalOpen()" (click)="close()">
       <div class="modal-box" (click)="$event.stopPropagation()">
